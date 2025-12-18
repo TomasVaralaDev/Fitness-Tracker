@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-4">
+  <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-md p-6">
+    <h1 class="text-2xl font-bold mb-4 text-center">Fitness Tracker</h1>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="mb-6">
+      <h2 class="text-xl font-semibold mb-2">Kirjaudu sisään</h2>
+      <input type="email" id="email" placeholder="Email" class="border p-2 w-full mb-2">
+      <input type="password" id="password" placeholder="Password" class="border p-2 w-full mb-2">
+      <button id="loginButton" onclick="login()" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded w-full">Kirjaudu</button>
+    </div>
+
+    <!-- Workout Section -->
+    <div id="workoutSection" class="hidden">
+      <h2 class="text-xl font-semibold mb-2">Lisää harjoitus</h2>
+      <input type="text" id="type" placeholder="Laji (esim. Juoksu)" class="border p-2 w-full mb-2">
+      <input type="number" id="duration" placeholder="Kesto (min)" class="border p-2 w-full mb-2">
+      <input type="number" id="distance" placeholder="Matka (km)" class="border p-2 w-full mb-2">
+      <input type="number" id="calories" placeholder="Kalorit (kcal)" class="border p-2 w-full mb-2">
+      <button id="addButton" onclick="addWorkout()" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded w-full">Tallenna harjoitus</button>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">Harjoitukset</h2>
+      <ul id="workoutsList" class="list-disc ml-6 mb-4"></ul>
+
+      <h2 class="text-xl font-semibold mt-6 mb-2">Yhteenveto</h2>
+      <div id="summary" class="text-gray-700 mt-4"></div>
+      <canvas id="summaryChart" width="400" height="200" class="mt-4"></canvas>
+
+      <button onclick="logout()" class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded w-full mt-6">Kirjaudu ulos</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
